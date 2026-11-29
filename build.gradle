@@ -1,0 +1,52 @@
+plugins {
+    id 'base'
+}
+
+File localRepoDir = file("${rootDir}/.m2-repo")
+
+// Determine library directory (supports 'library' or 'libs')
+File libDir = file('library').exists() ? file('library') : file('libs')
+
+// Orchestration task to compile Maven shared libraries into project-scoped local repository
+task buildMavenLibs(type: Exec) {
+    description = 'Compiles and installs Maven shared libraries into local project repository'
+    group = 'build'
+
+    // Only execute if Maven pom.xml exists
+    onlyIf {
+        new File(libDir, 'pom.xml').exists()
+    }
+
+    workingDir = libDir
+
+    boolean isWindows = System.getProperty('os.name').toLowerCase().contains('windows')
+    String mvnCmd = isWindows ? 'mvn.cmd' : 'mvn'
+    String wrapperCmd = isWindows ? 'mvnw.cmd' : './mvnw'
+    File wrapperFile = new File(libDir, wrapperCmd)
+    String executable = wrapperFile.exists() ? wrapperFile.absolutePath : mvnCmd
+
+    commandLine = [
+        executable,
+        'clean',
+        'install',
+        '-DskipTests',
+        "-Dmaven.repo.local=${localRepoDir.absolutePath}"
+    ]
+
+    inputs.dir(libDir)
+    outputs.dir(localRepoDir)
+}
+
+subprojects {
+    repositories {
+        mavenCentral()
+           maven {
+            name = 'LocalProjectRepo'
+            url = uri(rootProject.file('.m2-repo'))
+        }
+        mavenLocal()
+    }
+    tasks.matching { it.name == 'compileJava' }.configureEach {
+        dependsOn rootProject.tasks.named('buildMavenLibs')
+    }
+}

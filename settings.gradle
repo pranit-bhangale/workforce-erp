@@ -1,0 +1,20 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'workforce-erp'
+
+File servicesDir = file('services')
+if (servicesDir.exists()) {
+    File[] subDirs = servicesDir.listFiles()
+    if (subDirs != null) {
+        for (File dir : subDirs) {
+            if (dir.isDirectory() && new File(dir, 'build.gradle').exists()) {
+                include "services:${dir.name}"
+            }
+        }
+    }
+}

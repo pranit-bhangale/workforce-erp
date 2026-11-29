@@ -1,1 +1,76 @@
+# Compiled class file
+*.class
 
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+# Gradle files
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+# Maven files
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+# Local project-scoped Maven repository cache
+.m2-repo/
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+# VS Code
+.vscode/
+# OS generated
+.DS_Store
+Thumbs.db
+# React / Node
+node_modules/
+dist/
+dist-ssr/
+# Logs
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# Environment / local files
+.env
+*.pem
+*.local
+# Private key / secret directories
+key/
+keys/
+ssl/
